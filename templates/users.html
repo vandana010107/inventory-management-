@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Users{% endblock %}
+
+{% block head %}
+<script>
+async function clearHistory() {
+    const res = await fetch('/users/clear', { method: 'POST' });
+    if(res.ok) {
+        document.getElementById('historyTableBody').innerHTML = '';
+        alert("History cleared!");
+    }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<h1>Users Login History</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Login Time / Date</th>
+            <th>Logout Time / Date</th>
+        </tr>
+    </thead>
+    <tbody id="historyTableBody">
+        {% for record in login_history %}
+        <tr>
+            <td>{{ record.username }}</td>
+            <td>{{ record.email }}</td>
+            <td>{{ record.role }}</td>
+            <td>{{ record.login_time }}</td>
+            <td>{{ record.logout_time }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<button onclick="clearHistory()">CLEAR HISTORY</button>
+{% endblock %}

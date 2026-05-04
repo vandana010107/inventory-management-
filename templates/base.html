@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Inventory Management{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body {% if session.get('username') %}data-username="{{ session.get('username') }}"{% endif %}>
+
+{% if session.get('username') %}
+<nav>
+    <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+        <li><a href="{{ url_for('suppliers_page') }}">Suppliers</a></li>
+        <li><a href="{{ url_for('warranty') }}">Warranty</a></li>
+        <li><a href="{{ url_for('users_page') }}">Users</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+</nav>
+{% endif %}
+
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

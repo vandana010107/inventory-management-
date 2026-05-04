@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Welcome {{ username }} to Inventory Management System</h1>
+<p>Manage your electronics inventory efficiently.</p>
+<div class="feature-grid">
+    <a href="{{ url_for('inventory') }}" class="feature-card">
+        <h3>Inventory</h3>
+        <p>Track and manage all items</p>
+    </a>
+    <a href="{{ url_for('suppliers_page') }}" class="feature-card">
+        <h3>Suppliers</h3>
+        <p>Manage supplier information</p>
+    </a>
+    <a href="{{ url_for('warranty') }}" class="feature-card">
+        <h3>Warranty</h3>
+        <p>Track warranty information</p>
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Suppliers{% endblock %}
+
+{% block head %}
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<h1>Supplier Management</h1>
+
+<!-- Supplier Form -->
+<form id="supplierForm">
+    <input type="text" id="supplierName" placeholder="Supplier Name" required>
+    <input type="text" id="category" placeholder="Category" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="phone" placeholder="Phone" required>
+    <button type="submit">Add Supplier</button>
+</form>
+
+<!-- Supplier Table -->
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Supplier Name</th>
+<th>Category</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="suppliersTableBody"></tbody>
+</table>
+{% endblock %}

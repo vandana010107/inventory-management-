@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block head %}
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+<script>
+async function clearInventory() {
+    if(!confirm("Are you sure you want to clear all inventory items and related suppliers/warranties?")) return;
+    const res = await fetch('/api/items/clear', { method: 'POST' });
+    if(res.ok) {
+        document.getElementById('itemsTableBody').innerHTML = '';
+        alert("All inventory items and related suppliers/warranties cleared!");
+    } else {
+        alert("Failed to clear inventory.");
+    }
+}
+</script>
+{% endblock %}
+{% block content %}
+<h1>Inventory Management</h1>
+
+<!-- Inventory Form -->
+<form id="itemForm">
+    <input type="text" id="name" placeholder="Item Name" required>
+    <input type="number" id="quantity" placeholder="Quantity" min="1" required>
+    <button type="submit">Add Item</button>
+</form>
+
+<!-- Clear All Inventory & Related Data Button -->
+<button onclick="clearInventory()" style="margin-bottom: 15px; background-color: #e74c3c; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;">
+    CLEAR INVENTORY & RELATED DATA
+</button>
+
+<!-- Inventory Table -->
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Added On</th>
+<th>Actions</th>
+<th>Manage</th>
+</tr>
+</thead>
+<tbody id="itemsTableBody"></tbody>
+</table>
+{% endblock %}
